@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Pablo Manuel Rizzo -->
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 
-# odoo-19-20-changes
+# odoo-changes
 
 Agent skill with a **verified Odoo 19 → 20 change reference**: breaking changes,
 renamed/removed fields and models, Python/ORM API, QWeb/OWL 3, access rights, per-app
@@ -33,8 +33,8 @@ Read [`SKILL.md`](SKILL.md). It contains the router:
 Copy or symlink this directory into your agent runtime's skills directory. Example:
 
 ```bash
-git clone https://github.com/ofapsaas/odoo-19-20-changes.git
-ln -s "$PWD/odoo-19-20-changes" ~/.agents/skills/odoo-19-20-changes
+git clone https://github.com/ofapsaas/odoo-changes.git
+ln -s "$PWD/odoo-changes" ~/.agents/skills/odoo-changes
 ```
 
 The skill starts at `SKILL.md`.

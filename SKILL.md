@@ -1,5 +1,5 @@
 ---
-name: odoo-19-20-changes
+name: odoo-changes
 description: Verified Odoo 19 → 20 change reference (Community and Enterprise): breaking changes, renamed/removed fields and models, ORM/Python API, QWeb/OWL 3, access rights (ir.access), per-app code maps, module lists and reproducible diff scripts. Use whenever a task touches Odoo 19 or Odoo 20 — writing, specifying, reviewing or migrating addons, choosing version-specific APIs, resolving "does this field/model/method exist in 19 or 20?", or during CDAD Odoo stages (discovery, spec, TDD, review). Read this before guessing version-specific interfaces.
 ---
 
