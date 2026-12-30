@@ -1,0 +1,442 @@
+# API diff Python — origin/19.0-at-release → 20.0 (scope `odoo/`)
+
+Rev A: `ed0fa2062577d64d935f273e3369353f0cfdca65`
+Rev B: `7434faa93558d4f46fdda77acd1be4dfc663ea7c`
+
+Archivos .py (sin tests): 166 → 191; agregados 43, eliminados 18, con cambios de API 52
+
+
+## Archivos nuevos (43)
+
+- `odoo/_monkeypatches/logging.py`
+- `odoo/_monkeypatches/zoneinfo.py`
+- `odoo/cli/duplicate.py`
+- `odoo/http/__init__.py`
+- `odoo/http/_facade.py`
+- `odoo/http/dispatcher.py`
+- `odoo/http/geoip.py`
+- `odoo/http/requestlib.py`
+- `odoo/http/response.py`
+- `odoo/http/retrying.py`
+- `odoo/http/router.py`
+- `odoo/http/routing_map.py`
+- `odoo/http/server.py`
+- `odoo/http/server_log.py`
+- `odoo/http/session.py`
+- `odoo/http/stream.py`
+- `odoo/orm/cache.py`
+- `odoo/orm/models_cached.py`
+- `odoo/orm/query.py`
+- `odoo/tools/bank_account_number.py`
+- `odoo/tools/binary.py`
+- `odoo/tools/business_data.py`
+- `odoo/tools/cache/__init__.py`
+- `odoo/tools/duplicate.py`
+- `odoo/tools/partner_identifier_validation.py`
+- `odoo/tools/partner_identifiers.py`
+- `odoo/tools/pdf/constants.py`
+- `odoo/tools/pdf/incremental_pdf_merge.py`
+- `odoo/tools/pdf/incremental_writer.py`
+- `odoo/tools/safe_eval/__init__.py`
+- `odoo/tools/safe_eval/evaluation.py`
+- `odoo/tools/safe_eval/expression.py`
+- `odoo/tools/safe_eval/runtime.py`
+- `odoo/upgrade_code/19.1-00-t-call.py`
+- `odoo/upgrade_code/19.3-00-account-groups.py`
+- `odoo/upgrade_code/19.3-00-account-report-foldable.py`
+- `odoo/upgrade_code/19.3-00-base64-in-xml.py`
+- `odoo/upgrade_code/19.4-00-ir-access.py`
+- `odoo/upgrade_code/19.4-00-ormcache-on-transaction.py`
+- `odoo/upgrade_code/19.5-00-tuple-rec_names_search.py`
+- `odoo/upgrade_code/owl3-migration.py`
+- `odoo/upgrade_code/tools_etree.py`
+- `odoo/upgrade_code/tools_js_expressions.py`
+
+## Archivos eliminados (18)
+
+- `odoo/_monkeypatches/pytz.py`
+- `odoo/_monkeypatches/requests.py`
+- `odoo/_monkeypatches/xlrd.py`
+- `odoo/_monkeypatches/xlwt.py`
+- `odoo/cli/populate.py`
+- `odoo/http.py`
+- `odoo/osv/__init__.py`
+- `odoo/osv/expression.py`
+- `odoo/service/db.py`
+- `odoo/service/security.py`
+- `odoo/tools/_vendor/sessions.py`
+- `odoo/tools/cache.py`
+- `odoo/tools/pdf/_pypdf2_1.py`
+- `odoo/tools/populate.py`
+- `odoo/tools/pycompat.py`
+- `odoo/tools/query.py`
+- `odoo/tools/safe_eval.py`
+- `odoo/tools/test_reports.py`
+
+## Funciones agregadas (62)
+
+- `country_timezones()` — `odoo/modules/db.py`
+- `create(db_name, *, demo, user_login='admin', user_password, lang, country_code=None, phone=None)` — `odoo/modules/db.py`
+- `drop(db_name)` — `odoo/modules/db.py`
+- `dump(db_name, dump_file, *, backup_format='zip', with_filestore=True)` — `odoo/modules/db.py`
+- `duplicate(db_original_name, db_name, *, neutralize_database=False)` — `odoo/modules/db.py`
+- `exist(db_name)` — `odoo/modules/db.py`
+- `list_dbs(*, force=False)` — `odoo/modules/db.py`
+- `rename(old_name, new_name)` — `odoo/modules/db.py`
+- `restore(db_name, dump_path, *, copy=False, neutralize_database=False)` — `odoo/modules/db.py`
+- `verify_admin_password(passwd)` — `odoo/modules/db.py`
+- `verify_db_management_enabled()` — `odoo/modules/db.py`
+- `discardattr(obj, key)` — `odoo/orm/model_classes.py`
+- `get_public_method(model, name)` — `odoo/orm/models.py`
+- `pipe_new()` — `odoo/service/server.py`
+- `pipe_ping(pipe)` — `odoo/service/server.py`
+- `all_timezones()` — `odoo/tools/date_utils.py`
+- `convert_timezone(utc_naive_datetime, tz_from, tz_to)` — `odoo/tools/date_utils.py`
+- `reset_lazy_classproperties(cls)` — `odoo/tools/func.py`
+- `html_remove_links(body)` — `odoo/tools/mail.py`
+- `html_remove_xpath(body, xpath_expression)` — `odoo/tools/mail.py`
+- `lxml_remove_element_preserve_tail(element, tail_separator='\n')` — `odoo/tools/mail.py`
+- `text_url_replace(original_url, new_url, text)` — `odoo/tools/mail.py`
+- `guess_file_mimetype(path, default='application/octet-stream')` — `odoo/tools/mimetypes.py`
+- `guess_mimetype(bin_data, default='application/octet-stream')` — `odoo/tools/mimetypes.py`
+- `is_bmp(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_cfbf(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_doc(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_docx(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_empty(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_gif(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_ico(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_jpg(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_ods(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_odt(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_pdf(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_png(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_ppt(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_pptx(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_svg(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_txt(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_webp(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_xls(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_xlsx(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_xml(bin_data)` — `odoo/tools/mimetypes.py`
+- `is_zip(bin_data)` — `odoo/tools/mimetypes.py`
+- `ReadonlyDict(mapping, /, **kw)` — `odoo/tools/misc.py`
+- `diff_zip(items1, items2)` — `odoo/tools/misc.py`
+- `find_circular_dependency(elems)` — `odoo/tools/misc.py`
+- `build_cms_signature(signed_attrs, signature, signer_cert, cert_chain, hash_algo=DEFAULT_DIGEST_ALGORITHM)` — `odoo/tools/pdf/signature.py`
+- `build_signed_attributes(digest, signer_cert, signature_policy, commitment_type, hash_algo=DEFAULT_DIGEST_ALGORITHM)` — `odoo/tools/pdf/signature.py`
+- `certificate_common_name(certificate_pem)` — `odoo/tools/pdf/signature.py`
+- `next_signature_appearance_origin(pdf_raw, appearance_pdf)` — `odoo/tools/pdf/signature.py`
+- `verify_signed_attributes(signed_attrs, signature, signer_cert, hash_algo=DEFAULT_DIGEST_ALGORITHM)` — `odoo/tools/pdf/signature.py`
+- `visible_signature_rects(page)` — `odoo/tools/pdf/signature.py`
+- `escape_like_value(to_escape)` — `odoo/tools/sql.py`
+- `format_query(query)` — `odoo/tools/sql.py`
+- `quoted_identifier(cr, name)` — `odoo/tools/sql.py`
+- `adapt_translated_field_value(env, field, val, adapter)` — `odoo/tools/translate.py`
+- `get_iso_codes(lang)` — `odoo/tools/translate.py`
+- `get_translations_for_references(po_path, references)` — `odoo/tools/translate.py`
+- `is_meaningful_term(term)` — `odoo/tools/translate.py`
+- `mark_as_copy(field_name)` — `odoo/tools/translate.py`
+
+## Funciones eliminadas (24)
+
+- `get_encodings(hint_encoding='utf-8')` — `odoo/loglevels.py`
+- `ustr(value, hint_encoding='utf-8', errors='strict')` — `odoo/loglevels.py`
+- `get_modules_with_version()` — `odoo/modules/module.py`
+- `load_manifest(module, mod_path)` — `odoo/modules/module.py`
+- `log(logger, level, prefix, msg, depth)` — `odoo/netsvc.py`
+- `runbot(self, message, *args, **kws)` — `odoo/netsvc.py`
+- `check_method_name(name)` — `odoo/orm/utils.py`
+- `exp_about(extended=False)` — `odoo/service/common.py`
+- `exp_set_loglevel(loglevel, logger)` — `odoo/service/common.py`
+- `get_public_method(model, name)` — `odoo/service/model.py`
+- `retrying(func, env)` — `odoo/service/model.py`
+- `convert_sql_import(env, fp)` — `odoo/tools/convert.py`
+- `wrap_with_qunit_module(url, content)` — `odoo/tools/js_transpiler.py`
+- `neuter_mimetype(mimetype, user)` — `odoo/tools/mimetypes.py`
+- `discardattr(obj, key)` — `odoo/tools/misc.py`
+- `flatten(list)` — `odoo/tools/misc.py`
+- `format_frame(frame)` — `odoo/tools/misc.py`
+- `get_flag(country_code)` — `odoo/tools/misc.py`
+- `get_iso_codes(lang)` — `odoo/tools/misc.py`
+- `mod10r(number)` — `odoo/tools/misc.py`
+- `scan_languages()` — `odoo/tools/misc.py`
+- `street_split(street)` — `odoo/tools/misc.py`
+- `create_unique_index(cr, indexname, tablename, expressions)` — `odoo/tools/sql.py`
+- `pg_varchar(size=0)` — `odoo/tools/sql.py`
+
+## Funciones con firma cambiada (9)
+
+- `create_categories`: `(cr, categories)` → `(cr, categories, memo)` — `odoo/modules/db.py`
+- `load_module_graph`: `(env, graph, update_module=False, report, models_to_check, install_demo=True)` → `(env, graph, update_module=False, report, install_demo=True)` — `odoo/modules/loading.py`
+- `load_modules`: `(registry, *, update_module=False, upgrade_modules=(), install_modules=(), reinit_modules=(), new_db_demo=False, models_to_check=None)` → `(registry, cr, *, update_module=False, upgrade_modules=(), install_modules=(), reinit_modules=(), new_db_demo=False)` — `odoo/modules/loading.py`
+- `reset_modules_state`: `(db_name)` → `(cr)` — `odoo/modules/loading.py`
+- `add_field`: `(model_cls, name, field)` → `(model_cls, name, field, shareable=False)` — `odoo/orm/model_classes.py`
+- `image_data_uri`: `(base64_source)` → `(source)` — `odoo/tools/image.py`
+- `image_process`: `(source, size=(0, 0), verify_resolution=False, quality=0, expand=False, crop, colorize=False, output_format='', padding=False)` → `(source, size=(0, 0), verify_resolution=False, quality=0, expand=False, crop='', colorize, output_format='', padding=0)` — `odoo/tools/image.py`
+- `is_image_size_above`: `(base64_source_1, base64_source_2)` → `(source1, source2)` — `odoo/tools/image.py`
+- `append_content_to_html`: `(html, content, plaintext=True, preserve=False, container_tag)` → `(html, content, plaintext=True, preserve=False, container_tag, add_line_breaks=True)` — `odoo/tools/mail.py`
+
+## Clases agregadas (25)
+
+- `ColoredFormatter` (Formatter) — `odoo/logging.py`
+- `ColoredPercentStyle` (logging.PercentStyle) — `odoo/logging.py`
+- `Formatter` (logging.Formatter) — `odoo/logging.py`
+- `PostgreSQLHandler` (logging.Handler) — `odoo/logging.py`
+- `DatabaseExists` (UserError, ValueError) — `odoo/modules/db.py`
+- `CacheLayer` (MutableMapping) — `odoo/orm/environments.py`
+- `TransactionState` (typing.NamedTuple) — `odoo/orm/environments.py`
+- `BinaryValueAttachment` (BinaryValue) — `odoo/orm/fields_binary.py`
+- `SQLWithProperty` (sql.LiteralSQL) — `odoo/orm/fields_properties.py`
+- `TableSQLId` (TableSQL) — `odoo/orm/fields_relational.py`
+- `Prefetch` () — `odoo/orm/utils.py`
+- `PrefetchRelational` (Reversible) — `odoo/orm/utils.py`
+- `PrefetchUnion` (Reversible) — `odoo/orm/utils.py`
+- `ReversibleComparator` () — `odoo/orm/utils.py`
+- `OdooOptionParser` (optparse.OptionParser) — `odoo/tools/config.py`
+- `Pytz` (typing.NamedTuple) — `odoo/tools/convert.py`
+- `LazyDict` (dict[K, T]) — `odoo/tools/misc.py`
+- `BrandedFileWriter` (PdfWriter) — `odoo/tools/pdf/__init__.py`
+- `CommitmentType` () — `odoo/tools/pdf/signature.py`
+- `CommitmentTypeId` () — `odoo/tools/pdf/signature.py`
+- `PreparedSignature` () — `odoo/tools/pdf/signature.py`
+- `SignaturePolicy` () — `odoo/tools/pdf/signature.py`
+- `LiteralSQL` (SQL) — `odoo/tools/sql.py`
+- `ParsedTranslation` () — `odoo/tools/translate.py`
+- `StoredTranslations` (dict) — `odoo/tools/translate.py`
+
+## Clases eliminadas (19)
+
+- `Num2Word_AR_Fixed` (Num2Word_Base) — `odoo/_monkeypatches/num2words.py`
+- `ColoredFormatter` (logging.Formatter) — `odoo/netsvc.py`
+- `ColoredPerfFilter` (PerfFilter) — `odoo/netsvc.py`
+- `PerfFilter` (logging.Filter) — `odoo/netsvc.py`
+- `PostgreSQLHandler` (logging.Handler) — `odoo/netsvc.py`
+- `WatchedFileHandler` (logging.handlers.WatchedFileHandler) — `odoo/netsvc.py`
+- `PrefetchMany2one` (Reversible) — `odoo/orm/fields_relational.py`
+- `PrefetchX2many` (Reversible) — `odoo/orm/fields_relational.py`
+- `ReversibleComparator` () — `odoo/orm/models.py`
+- `DummyRLock` (object) — `odoo/orm/registry.py`
+- `BaseWSGIServerNoBind` (LoggingBaseWSGIServerMixIn, werkzeug.serving.BaseWSGIServer) — `odoo/service/server.py`
+- `CommonRequestHandler` (werkzeug.serving.WSGIRequestHandler) — `odoo/service/server.py`
+- `LoggingBaseWSGIServerMixIn` (object) — `odoo/service/server.py`
+- `RequestHandler` (CommonRequestHandler) — `odoo/service/server.py`
+- `ThreadedWSGIServerReloadable` (LoggingBaseWSGIServerMixIn, werkzeug.serving.ThreadedWSGIServer) — `odoo/service/server.py`
+- `BaseCursor` (_CursorProtocol) — `odoo/sql_db.py`
+- `lazy_property` (functools.cached_property) — `odoo/tools/func.py`
+- `ReadonlyDict` (Mapping[K, T], typing.Generic[K, T]) — `odoo/tools/misc.py`
+- `SyncCollector` (Collector) — `odoo/tools/profiler.py`
+
+## Clases con base cambiada (21)
+
+- `Field`: `typing.Generic[T]` → `` — `odoo/orm/fields.py`
+- `Binary`: `Field` → `Field[BinaryValue]` — `odoo/orm/fields_binary.py`
+- `BaseDate`: `Field[T | typing.Literal[False]], typing.Generic[T]` → `Field[T | typing.Literal[False]]` — `odoo/orm/fields_temporal.py`
+- `OriginIds`: `` → `Reversible` — `odoo/orm/utils.py`
+- `CommonServer`: `object` → `` — `odoo/service/server.py`
+- `FSWatcherBase`: `object` → `` — `odoo/service/server.py`
+- `Worker`: `object` → `` — `odoo/service/server.py`
+- `Cursor`: `BaseCursor` → `_CursorProtocol` — `odoo/sql_db.py`
+- `classproperty`: `typing.Generic[T]` → `` — `odoo/tools/func.py`
+- `lazy`: `object` → `` — `odoo/tools/func.py`
+- `lazy_classproperty`: `classproperty[T], typing.Generic[T]` → `classproperty[T]` — `odoo/tools/func.py`
+- `Intervals`: `typing.Generic[T]` → `` — `odoo/tools/intervals.py`
+- `LRU`: `MutableMapping[K, V], typing.Generic[K, V]` → `MutableMapping[K, V]` — `odoo/tools/lru.py`
+- `Collector`: `dict[K, tuple[T, ...]], typing.Generic[K, T]` → `dict[K, tuple[T, ...]]` — `odoo/tools/misc.py`
+- `ConstantMapping`: `Mapping[typing.Any, T], typing.Generic[T]` → `Mapping[typing.Any, T]` — `odoo/tools/misc.py`
+- `DotDict`: `dict` → `dict[str, T]` — `odoo/tools/misc.py`
+- `LastOrderedSet`: `OrderedSet[T], typing.Generic[T]` → `OrderedSet[T]` — `odoo/tools/misc.py`
+- `OrderedSet`: `MutableSet[T], typing.Generic[T]` → `MutableSet[T]` — `odoo/tools/misc.py`
+- `ReversedIterable`: `Reversible[T], typing.Generic[T]` → `Reversible[T]` — `odoo/tools/misc.py`
+- `StackMap`: `MutableMapping[K, T], typing.Generic[K, T]` → `MutableMapping[K, T]` — `odoo/tools/misc.py`
+- `frozendict`: `dict[K, T], typing.Generic[K, T]` → `` — `odoo/tools/misc.py`
+
+## Métodos agregados (72)
+
+- `Module.show_modules(self, modules)` — `odoo/cli/module.py`
+- `FileManager.add_to_summary(self, message)` — `odoo/cli/upgrade_code.py`
+- `FileManager.get_modules(self)` — `odoo/cli/upgrade_code.py`
+- `Manifest.get_translations(self, langs)` — `odoo/modules/module.py`
+- `Domain.is_condition(self, field_expr='', operator=(), value=())` — `odoo/orm/domains.py`
+- `Domain.optimize_dynamic(self, model)` — `odoo/orm/domains.py`
+- `DomainCondition.is_condition(self, field_expr='', operator=(), value=())` — `odoo/orm/domains.py`
+- `Environment.website(self)` — `odoo/orm/environments.py`
+- `Transaction.add_env(self, env)` — `odoo/orm/environments.py`
+- `Transaction.cache(self)` — `odoo/orm/environments.py`
+- `Transaction.clear_access_cache(self, model_name='')` — `odoo/orm/environments.py`
+- `Transaction.committing(self)` — `odoo/orm/environments.py`
+- `Transaction.compactify_envs(self)` — `odoo/orm/environments.py`
+- `Transaction.envs(self)` — `odoo/orm/environments.py`
+- `Transaction.invalidate_access_cache(self, model_name='')` — `odoo/orm/environments.py`
+- `Transaction.invalidate_ormcache(self, cache_name='default')` — `odoo/orm/environments.py`
+- `Transaction.lookup_env(self, uid, context, su)` — `odoo/orm/environments.py`
+- `Transaction.merge_state(self)` — `odoo/orm/environments.py`
+- `Transaction.restore_state(self)` — `odoo/orm/environments.py`
+- `Transaction.rollbacking(self)` — `odoo/orm/environments.py`
+- `Transaction.save_state(self)` — `odoo/orm/environments.py`
+- `Transaction.will_change_registry(self)` — `odoo/orm/environments.py`
+- `Field.sql_column_type(self)` — `odoo/orm/fields.py`
+- `Field.stored_sql_column_type(self)` — `odoo/orm/fields.py`
+- `Binary.convert_to_export(self, value, record)` — `odoo/orm/fields_binary.py`
+- `Binary.convert_to_read(self, value, record, use_display_name=True)` — `odoo/orm/fields_binary.py`
+- `Binary.convert_to_write(self, value, record)` — `odoo/orm/fields_binary.py`
+- `Binary.expression_getter(self, field_expr)` — `odoo/orm/fields_binary.py`
+- `Binary.property_to_sql(self, field_sql, property_name)` — `odoo/orm/fields_binary.py`
+- `Binary.to_sql(self, table)` — `odoo/orm/fields_binary.py`
+- `Binary.update_db(self, model, columns)` — `odoo/orm/fields_binary.py`
+- `Binary.update_db_binary_attachment(self, model)` — `odoo/orm/fields_binary.py`
+- `Properties.generate_property_name()` — `odoo/orm/fields_properties.py`
+- `Properties.property_to_sql_raw(self, field_sql, property_name)` — `odoo/orm/fields_properties.py`
+- `PropertiesDefinition.set_properties_visibility(self, definition, property_names, hidden)` — `odoo/orm/fields_properties.py`
+- `PropertiesDefinition.setup(self, model)` — `odoo/orm/fields_properties.py`
+- `Many2oneReference.setup_nonrelated(self, model)` — `odoo/orm/fields_reference.py`
+- `Many2oneReference.setup_related(self, model)` — `odoo/orm/fields_reference.py`
+- `Many2many.join(self, table, kind='LEFT JOIN', *, only_ids=False)` — `odoo/orm/fields_relational.py`
+- `Many2many.write_batch(self, records_commands_list, create=False)` — `odoo/orm/fields_relational.py`
+- `Many2one.property_to_sql(self, field_sql, property_name)` — `odoo/orm/fields_relational.py`
+- `One2many.join(self, table, kind='LEFT JOIN')` — `odoo/orm/fields_relational.py`
+- `One2many.write_batch(self, records_commands_list, create=False)` — `odoo/orm/fields_relational.py`
+- `_RelationalMulti.to_sql(self, table)` — `odoo/orm/fields_relational.py`
+- `Html.sanitize_vals(self)` — `odoo/orm/fields_textual.py`
+- `Html.write(self, records, value)` — `odoo/orm/fields_textual.py`
+- `BaseModel.check_field_access(self, field, operation)` — `odoo/orm/models.py`
+- `BaseModel.has_field_access(self, field, operation)` — `odoo/orm/models.py`
+- `Constraint.matches_database(self, model)` — `odoo/orm/table_objects.py`
+- `Index.matches_database(self, model)` — `odoo/orm/table_objects.py`
+- `TableObject.matches_database(self, model)` — `odoo/orm/table_objects.py`
+- `GeventServer.http_client_greenlet(self, client, address, prelude=b'')` — `odoo/service/server.py`
+- `GeventServer.sigint_handler(self, sig, frame)` — `odoo/service/server.py`
+- `PreforkServer.gevent_spawn(self)` — `odoo/service/server.py`
+- `ThreadedServer.http_client_thread(self, client, address, prelude=b'')` — `odoo/service/server.py`
+- `ThreadedServer.http_server_thread(self, stop_event)` — `odoo/service/server.py`
+- `Cursor.executemany(self, query, vars_list)` — `odoo/sql_db.py`
+- `Cursor.flush(self)` — `odoo/sql_db.py`
+- `Cursor.now(self)` — `odoo/sql_db.py`
+- `Cursor.savepoint(self, flush=True)` — `odoo/sql_db.py`
+- `PsycoConnection.give_back(self, keep_in_pool=True)` — `odoo/sql_db.py`
+- `Cloc.report_as_dict(self)` — `odoo/tools/cloc.py`
+- `configmanager.load_color_options(self)` — `odoo/tools/config.py`
+- `configmanager.max_http_threads(self)` — `odoo/tools/config.py`
+- `Intervals.overlapping_with(self, other)` — `odoo/tools/intervals.py`
+- `OdooPdfFileReader.get_attachments(self)` — `odoo/tools/pdf/__init__.py`
+- `OdooPdfFileWriter.clone_reader_document_root(self, reader)` — `odoo/tools/pdf/__init__.py`
+- `PdfSigner.fill_signature_placeholder(prepared, cms_der)` — `odoo/tools/pdf/signature.py`
+- `PdfSigner.pdf_contains_signature(self)` — `odoo/tools/pdf/signature.py`
+- `PdfSigner.write_signature_placeholder(self, sig_overlay_pdf, field_name, appearance_origin)` — `odoo/tools/pdf/signature.py`
+- `_BasePeriodicCollector.sleep(self)` — `odoo/tools/profiler.py`
+- `SetDefinitions.get_all_ids(self)` — `odoo/tools/set_expression.py`
+
+## Métodos eliminados (66)
+
+- `AccessDenied.suppress_traceback(self)` — `odoo/exceptions.py`
+- `Cache.clear_dirty_field(self, field)` — `odoo/orm/environments.py`
+- `Cache.filtered_clean_records(self, records, field)` — `odoo/orm/environments.py`
+- `Cache.filtered_dirty_records(self, records, field)` — `odoo/orm/environments.py`
+- `Cache.get_dirty_fields(self)` — `odoo/orm/environments.py`
+- `Cache.get_records_different_from(self, records, field, value)` — `odoo/orm/environments.py`
+- `Cache.get_until_miss(self, records, field)` — `odoo/orm/environments.py`
+- `Cache.has_dirty_fields(self, records, fields)` — `odoo/orm/environments.py`
+- `Cache.insert_missing(self, records, field, values)` — `odoo/orm/environments.py`
+- `Cache.patch(self, records, field, new_id)` — `odoo/orm/environments.py`
+- `Cache.patch_and_set(self, record, field, value)` — `odoo/orm/environments.py`
+- `Environment.flush_query(self, query)` — `odoo/orm/environments.py`
+- `Environment.reset(self)` — `odoo/orm/environments.py`
+- `Field.traverse_related(self, record)` — `odoo/orm/fields.py`
+- `Field.update_db_notnull(self, model, column)` — `odoo/orm/fields.py`
+- `Field.update_db_related(self, model)` — `odoo/orm/fields.py`
+- `Binary.compute_value(self, records)` — `odoo/orm/fields_binary.py`
+- `Binary.get_column_update(self, record)` — `odoo/orm/fields_binary.py`
+- `Many2many.write_new(self, records_commands_list)` — `odoo/orm/fields_relational.py`
+- `Many2many.write_real(self, records_commands_list, create=False)` — `odoo/orm/fields_relational.py`
+- `One2many.write_new(self, records_commands_list)` — `odoo/orm/fields_relational.py`
+- `One2many.write_real(self, records_commands_list, create=False)` — `odoo/orm/fields_relational.py`
+- `_RelationalMulti.write_new(self, records_commands_list)` — `odoo/orm/fields_relational.py`
+- `_RelationalMulti.write_real(self, records_commands_list, create=False)` — `odoo/orm/fields_relational.py`
+- `BaseString.get_text_content(self, term)` — `odoo/orm/fields_textual.py`
+- `BaseString.get_trans_terms(self, value)` — `odoo/orm/fields_textual.py`
+- `BaseString.get_translation_dictionary(self, from_lang_value, to_lang_values)` — `odoo/orm/fields_textual.py`
+- `BaseString.get_translation_fallback_langs(self, env)` — `odoo/orm/fields_textual.py`
+- `Html.convert_to_cache(self, value, record, validate=True)` — `odoo/orm/fields_textual.py`
+- `Html.convert_to_column(self, value, record, values, validate=True)` — `odoo/orm/fields_textual.py`
+- `Html.convert_to_read(self, value, record, use_display_name=True)` — `odoo/orm/fields_textual.py`
+- `Html.get_trans_terms(self, value)` — `odoo/orm/fields_textual.py`
+- `BaseModel.check_access_rights(self, operation, raise_exception=True)` — `odoo/orm/models.py`
+- `BaseModel.check_access_rule(self, operation)` — `odoo/orm/models.py`
+- `BaseModel.check_field_access_rights(self, operation, field_names)` — `odoo/orm/models.py`
+- `BaseModel.copy_translations(self, new, excluded=())` — `odoo/orm/models.py`
+- `BaseModel.toggle_active(self)` — `odoo/orm/models.py`
+- `Registry.cache_invalidated(self)` — `odoo/orm/registry.py`
+- `Registry.check_signaling(self, cr)` — `odoo/orm/registry.py`
+- `Registry.clear_all_caches(self)` — `odoo/orm/registry.py`
+- `Registry.clear_cache(self, *cache_names)` — `odoo/orm/registry.py`
+- `Registry.manage_changes(self)` — `odoo/orm/registry.py`
+- `Registry.registry_invalidated(self, value)` — `odoo/orm/registry.py`
+- `Registry.reset_changes(self)` — `odoo/orm/registry.py`
+- `Registry.signal_changes(self)` — `odoo/orm/registry.py`
+- `PreforkServer.long_polling_spawn(self)` — `odoo/service/server.py`
+- `PreforkServer.pipe_new(self)` — `odoo/service/server.py`
+- `PreforkServer.pipe_ping(self, pipe)` — `odoo/service/server.py`
+- `WorkerHTTP.start(self)` — `odoo/service/server.py`
+- `configmanager.load(self)` — `odoo/tools/config.py`
+- `configmanager.rcfile(self, rcfile)` — `odoo/tools/config.py`
+- `Intervals.conflicting(self, other)` — `odoo/tools/intervals.py`
+- `Intervals.items(self)` — `odoo/tools/intervals.py`
+- `Intervals.remove(self, interval)` — `odoo/tools/intervals.py`
+- `frozendict.clear(self)` — `odoo/tools/misc.py`
+- `frozendict.pop(self, key, default)` — `odoo/tools/misc.py`
+- `frozendict.popitem(self)` — `odoo/tools/misc.py`
+- `frozendict.setdefault(self, key, default)` — `odoo/tools/misc.py`
+- `frozendict.update(self, *args, **kwargs)` — `odoo/tools/misc.py`
+- `OdooPdfFileWriter.cloneReaderDocumentRoot(self, reader)` — `odoo/tools/pdf/__init__.py`
+- `Collector.progress(self, entry, frame)` — `odoo/tools/profiler.py`
+- `SQL.code(self)` — `odoo/tools/sql.py`
+- `SQL.identifier(cls, name, subname, to_flush)` — `odoo/tools/sql.py`
+- `SQL.join(self, args)` — `odoo/tools/sql.py`
+- `SQL.params(self)` — `odoo/tools/sql.py`
+- `SQL.to_flush(self)` — `odoo/tools/sql.py`
+
+## Métodos con firma cambiada (43)
+
+- `FileManager.get_file`: `(self, path)` → `(self, module, file_name)` — `odoo/cli/upgrade_code.py`
+- `Domain.custom`: `(*, to_sql, predicate=None)` → `(*, to_sql=None, predicate=None, optimize=None)` — `odoo/orm/domains.py`
+- `Domain.optimize_full`: `(self, model)` → `(self, model, search_domain)` — `odoo/orm/domains.py`
+- `Field.condition_to_sql`: `(self, field_expr, operator, value, model, alias, query)` → `(self, table, field_expr, operator, value)` — `odoo/orm/fields.py`
+- `Field.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields.py`
+- `Field.property_to_sql`: `(self, field_sql, property_name, model, alias, query)` → `(self, field_sql, property_name)` — `odoo/orm/fields.py`
+- `Field.to_sql`: `(self, model, alias)` → `(self, table)` — `odoo/orm/fields.py`
+- `Binary.condition_to_sql`: `(self, field_expr, operator, value, model, alias, query)` → `(self, table, field_expr, operator, value)` — `odoo/orm/fields_binary.py`
+- `Binary.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_binary.py`
+- `Boolean.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_misc.py`
+- `Id.to_sql`: `(self, model, alias)` → `(self, table)` — `odoo/orm/fields_misc.py`
+- `Json.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_misc.py`
+- `Float.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_numeric.py`
+- `Integer.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_numeric.py`
+- `Monetary.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_numeric.py`
+- `Properties.condition_to_sql`: `(self, field_expr, operator, value, model, alias, query)` → `(self, table, field_expr, operator, value)` — `odoo/orm/fields_properties.py`
+- `Properties.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_properties.py`
+- `Properties.property_to_sql`: `(self, field_sql, property_name, model, alias, query)` → `(self, field_sql, property_name)` — `odoo/orm/fields_properties.py`
+- `PropertiesDefinition.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_properties.py`
+- `Many2oneReference.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_reference.py`
+- `Reference.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_reference.py`
+- `Many2one.condition_to_sql`: `(self, field_expr, operator, value, model, alias, query)` → `(self, table, field_expr, operator, value)` — `odoo/orm/fields_relational.py`
+- `Many2one.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_relational.py`
+- `Many2one.join`: `(self, model, alias, query)` → `(self, table, kind='LEFT JOIN')` — `odoo/orm/fields_relational.py`
+- `Many2one.to_sql`: `(self, model, alias)` → `(self, table)` — `odoo/orm/fields_relational.py`
+- `_RelationalMulti.condition_to_sql`: `(self, field_expr, operator, value, model, alias, query)` → `(self, table, field_expr, operator, value)` — `odoo/orm/fields_relational.py`
+- `_RelationalMulti.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_relational.py`
+- `Selection.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_selection.py`
+- `BaseDate.property_to_sql`: `(self, field_sql, property_name, model, alias, query)` → `(self, field_sql, property_name)` — `odoo/orm/fields_temporal.py`
+- `Date.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_temporal.py`
+- `Datetime.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_temporal.py`
+- `BaseString.condition_to_sql`: `(self, field_expr, operator, value, model, alias, query)` → `(self, table, field_expr, operator, value)` — `odoo/orm/fields_textual.py`
+- `BaseString.convert_to_cache`: `(self, value, record, validate=True)` → `(self, value, records, validate=True)` — `odoo/orm/fields_textual.py`
+- `BaseString.to_sql`: `(self, model, alias)` → `(self, table)` — `odoo/orm/fields_textual.py`
+- `BaseModel.concat`: `(self, *args)` → `(self, it, /, *args)` — `odoo/orm/models.py`
+- `BaseModel.read_group`: `(self, domain, fields, groupby, offset=0, limit, orderby=False, lazy=True)` → `(self, domain, groupby=(), aggregates=(), having=(), offset=0, limit, order)` — `odoo/orm/models.py`
+- `BaseModel.union`: `(self, *args)` → `(self, it, /, *args)` — `odoo/orm/models.py`
+- `Registry.init`: `(self, db_name)` → `(self, db_name, models_to_check)` — `odoo/orm/registry.py`
+- `Registry.new`: `(cls, db_name, *, update_module=False, install_modules=(), upgrade_modules=(), reinit_modules=(), new_db_demo=None, models_to_check=None)` → `(cls, db_name, *, update_module=False, install_modules=(), upgrade_modules=(), reinit_modules=(), new_db_demo=None, lock_wait=15)` — `odoo/orm/registry.py`
+- `PreforkServer.stop_workers_gracefully`: `(self)` → `(self, respawn_time=0)` — `odoo/service/server.py`
+- `PdfSigner.sign_pdf`: `(self, visible_signature=False, field_name='Odoo Signature', signer)` → `(self, sig_overlay_pdf, field_name, appearance_origin)` — `odoo/tools/pdf/signature.py`
+- `Collector.add`: `(self, entry, frame)` → `(self, entry, frame, check_limit=True)` — `odoo/tools/profiler.py`
+- `PeriodicCollector.add`: `(self, entry, frame)` → `(self, entry, frame, check_limit=True)` — `odoo/tools/profiler.py`
