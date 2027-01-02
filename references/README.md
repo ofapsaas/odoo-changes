@@ -19,7 +19,7 @@
 | Sales (`sale*`) | [sales.md](sales.md) |
 | Website (`website*`) | [website.md](website.md) |
 | Spreadsheet (`spreadsheet*`) | [spreadsheet.md](spreadsheet.md) |
-| Funcional (release notes) de esas apps | [03-por-aplicacion.md](03-por-aplicacion.md) |
+| Funcional (release notes) de todas las apps + AI | [03-por-aplicacion.md](03-por-aplicacion.md) |
 | Stats del diff, módulos nuevos/eliminados | [04-diff-codigo.md](04-diff-codigo.md) |
 
 **Salidas crudas (no cargar de rutina):** `anexos/api-diff-core-19release-a-20.md`

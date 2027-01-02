@@ -22,7 +22,7 @@ Read [`SKILL.md`](SKILL.md). It contains the router:
 | Sales | `references/sales.md` |
 | Website | `references/website.md` |
 | Spreadsheet | `references/spreadsheet.md` |
-| Functional detail (release notes, 4 apps) | `references/03-por-aplicacion.md` |
+| Functional detail (release notes, 54 apps + AI) | `references/03-por-aplicacion.md` |
 | Verified technical changes (mail tracking, access rights, …) | `references/02-cambios-tecnicos.md` |
 | Diff stats & module lists (Community + Enterprise) | `references/04-diff-codigo.md` |
 | Full generated listings | `references/anexos/` |

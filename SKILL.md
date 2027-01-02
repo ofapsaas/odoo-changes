@@ -34,7 +34,7 @@ Sources: official Odoo 20 release notes + static code diff (git + AST) of
 | Sales (`sale*`) | `references/sales.md` |
 | Website (`website*`) | `references/website.md` |
 | Spreadsheet (`spreadsheet*`) | `references/spreadsheet.md` |
-| Functional detail from official release notes (Accounting, Sales, Website, Spreadsheet; incl. Enterprise) | `references/03-por-aplicacion.md` |
+| Functional detail from official release notes (54 apps + AI; incl. Enterprise) | `references/03-por-aplicacion.md` |
 | Verified technical changes (mail tracking, access rights, group logging, offline, Material Symbols…) | `references/02-cambios-tecnicos.md` |
 | Diff stats; module lists new/removed (Community & Enterprise); new-module structure | `references/04-diff-codigo.md` |
 | Short release-notes highlights | `references/01-resumen-ejecutivo.md` |
